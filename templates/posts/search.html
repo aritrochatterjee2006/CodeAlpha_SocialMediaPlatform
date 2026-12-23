@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Search{% endblock %}
+
+{% block content %}
+<div class="page-head"><h1>Search</h1></div>
+
+<form method="get" action="{% url 'search' %}" class="panel search-bar">
+    <input type="text" name="q" placeholder="Search people and posts" value="{{ q }}">
+    <button type="submit" class="btn small">Search</button>
+</form>
+
+{% if q %}
+    <h3 class="section-title">People</h3>
+    <div class="panel people-list">
+        {% for person in users %}
+        <div class="person">
+            <a href="{% url 'profile' person.username %}" class="suggest-user">
+                <div class="avatar sm">
+                    {% if person.profile.avatar %}<img src="{{ person.profile.avatar.url }}" alt="">{% else %}{{ person.username|first|upper }}{% endif %}
+                </div>
+                <strong>@{{ person.username }}</strong>
+            </a>
+            <a href="{% url 'profile' person.username %}" class="btn small outline">View profile</a>
+        </div>
+        {% empty %}
+            <p class="muted">No people found for "{{ q }}".</p>
+        {% endfor %}
+    </div>
+
+    <h3 class="section-title">Posts</h3>
+    {% for post in posts %}
+        {% include 'posts/_post.html' %}
+    {% empty %}
+        <div class="panel"><p class="muted">No posts found for "{{ q }}".</p></div>
+    {% endfor %}
+{% else %}
+    <div class="panel empty">
+        <div class="empty-icon">✦</div>
+        <h3>Find people and posts</h3>
+        <p>Type a username or a word from a post.</p>
+    </div>
+{% endif %}
+{% endblock %}

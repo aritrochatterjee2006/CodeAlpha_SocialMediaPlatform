@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<div class="page-head"><h1>Notifications</h1></div>
+
+{% for n in items %}
+<a href="{% if n.post %}{% url 'post_detail' n.post.id %}{% else %}{% url 'profile' n.actor.username %}{% endif %}"
+   class="notif {% if not n.is_read %}unread{% endif %}">
+    <div class="avatar sm">
+        {% if n.actor.profile.avatar %}<img src="{{ n.actor.profile.avatar.url }}" alt="">{% else %}{{ n.actor.username|first|upper }}{% endif %}
+    </div>
+    <div class="notif-text">
+        <strong>@{{ n.actor.username }}</strong>
+        {% if n.kind == 'like' %}liked your post
+        {% elif n.kind == 'comment' %}commented on your post
+        {% else %}started following you{% endif %}
+        <span class="time">{{ n.created_at|timesince }} ago</span>
+    </div>
+</a>
+{% empty %}
+<div class="panel empty">
+    <div class="empty-icon">✦</div>
+    <h3>No notifications yet</h3>
+    <p>You'll see likes, comments and new followers here.</p>
+</div>
+{% endfor %}
+{% endblock %}

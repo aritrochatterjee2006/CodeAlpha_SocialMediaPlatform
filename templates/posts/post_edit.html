@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit post{% endblock %}
+
+{% block content %}
+<a href="{% url 'post_detail' post.id %}" class="back">&larr; Back to post</a>
+
+<div class="auth-card wide">
+    <h1>Edit post</h1>
+    <p class="sub">Update your text or swap the photo.</p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn full">Save changes</button>
+    </form>
+</div>
+{% endblock %}

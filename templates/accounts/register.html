@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Join{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <div class="auth-badge">✦</div>
+    <h1>Join Connectly</h1>
+    <p class="sub">Create an account to post, like and follow.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn full">Create account</button>
+    </form>
+    <p class="auth-switch">Already a member? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}

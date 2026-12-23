@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit profile{% endblock %}
+
+{% block content %}
+<a href="{% url 'profile' user.username %}" class="back">&larr; Back to profile</a>
+
+<form method="post" enctype="multipart/form-data" class="panel edit-card">
+    {% csrf_token %}
+    <div class="edit-banner"></div>
+
+    <div class="edit-avatar-row">
+        <div class="avatar xl edit-avatar" id="avatar-preview">
+            {% if user.profile.avatar %}
+                <img src="{{ user.profile.avatar.url }}" alt="">
+            {% else %}
+                {{ user.username|first|upper }}
+            {% endif %}
+        </div>
+        <div class="edit-avatar-actions">
+            <label for="id_avatar" class="btn outline small">Change photo</label>
+            <input type="file" name="avatar" id="id_avatar" accept="image/*">
+            <p class="hint" id="avatar-name">JPG or PNG. A square photo looks best.</p>
+            {{ form.avatar.errors }}
+        </div>
+    </div>
+
+    <div class="edit-body">
+        <h1>Edit profile</h1>
+        <p class="sub">@{{ user.username }}</p>
+
+        <label for="id_bio" class="field-label">Bio</label>
+        <textarea name="bio" id="id_bio" rows="4" maxlength="300"
+                  placeholder="Tell people a little about yourself...">{{ form.bio.value|default:'' }}</textarea>
+        <div class="counter"><span id="bio-count">0</span> / 300</div>
+        {{ form.bio.errors }}
+
+        <div class="edit-actions">
+            <a href="{% url 'profile' user.username %}" class="btn ghost">Cancel</a>
+            <button type="submit" class="btn">Save changes</button>
+        </div>
+    </div>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var bio = document.getElementById('id_bio');
+    var count = document.getElementById('bio-count');
+    function updateCount() { count.textContent = bio.value.length; }
+    bio.addEventListener('input', updateCount);
+    updateCount();
+
+    var file = document.getElementById('id_avatar');
+    var preview = document.getElementById('avatar-preview');
+    var name = document.getElementById('avatar-name');
+    file.addEventListener('change', function () {
+        if (!file.files.length) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            preview.innerHTML = '<img src="' + e.target.result + '" alt="">';
+        };
+        reader.readAsDataURL(file.files[0]);
+        name.textContent = file.files[0].name;
+    });
+});
+</script>
+{% endblock %}
